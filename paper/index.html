@@ -366,7 +366,7 @@ DATA.weeks.forEach(function(w,wi){
       tick.setAttribute('aria-label',l.text);
       tick.appendChild(el('span','box'));
       var a=el('a','row-text');
-      a.href=l.url||'#'; a.target='_blank'; a.rel='noopener noreferrer';
+      if(l.url){a.href=l.url;a.target='_blank';a.rel='noopener noreferrer';}else{a.style.cursor='default';}
       var pm=/^([^:：]{1,40}[:：])\s*(.+)$/.exec(l.text);
       if(pm && /[\u0600-\u06FF]/.test(pm[1]) && !/[A-Za-z]/.test(pm[1])){
         var pfx=document.createElement('bdi'); pfx.className='pfx'; pfx.textContent=pm[1];
